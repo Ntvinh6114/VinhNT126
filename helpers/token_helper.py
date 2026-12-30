@@ -1,8 +1,9 @@
 import os
-from dotenv import load_dotenv
-from jose import jwt, JWTError
 from datetime import datetime, timedelta, timezone
+
+from dotenv import load_dotenv
 from fastapi import HTTPException, status
+from jose import JWTError, jwt
 
 # Tải cấu hình bảo mật từ file .env để phục vụ sinh JWT Token
 load_dotenv()
@@ -21,28 +22,23 @@ def create_access_token(data: dict) -> str:
 
 
 def get_email_from_token(token: str) -> str:
-
     try:
-
         payload = jwt.decode(
             token,
             SECRET_KEY,
-            algorithms=[ALGORITHM]
+            algorithms=[ALGORITHM],
         )
 
         email = payload.get("sub")
-
         if not email:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Invalid token"
+                detail="Invalid token",
             )
 
         return email
-
     except JWTError:
-
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid token"
+            detail="Invalid token",
         )
